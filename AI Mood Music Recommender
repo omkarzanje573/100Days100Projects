@@ -1,0 +1,49 @@
+import random
+
+# Mood detection keywords
+mood_keywords = {
+    "happy": ["happy", "excited", "joy", "great", "awesome", "good", "fun"],
+    "sad": ["sad", "upset", "depressed", "tired", "down"],
+    "angry": ["angry", "furious", "mad", "annoyed", "irritated"],
+    "romantic": ["love", "heart", "crush", "romantic", "date"],
+    "focus": ["study", "work", "focus", "concentrate", "coding"]
+}
+
+# Music recommendations
+music_recommendations = {
+    "happy": ["🎶 Happy Vibes Playlist", "🌞 Feel Good Hits", "🎵 Dance Beats"],
+    "sad": ["🎻 Chill Sad Songs", "💧 Deep Emotions Mix", "🎼 Heartfelt Piano"],
+    "angry": ["🔥 Rock Energy Mix", "⚡ Power Metal Playlist", "💥 Workout Motivation"],
+    "romantic": ["💖 Romantic Classics", "🎷 Jazz & Love", "🌹 Soulful Nights"],
+    "focus": ["🎧 Lo-Fi Coding Beats", "📚 Study Ambience", "🎹 Calm Instrumentals"],
+    "neutral": ["🎼 Relax & Refresh Mix", "🌅 Easy Listening", "🎧 Ambient Sounds"]
+}
+
+def detect_mood(text):
+    text = text.lower()
+    for mood, words in mood_keywords.items():
+        if any(word in text for word in words):
+            return mood
+    return "neutral"
+
+def recommend_music(mood):
+    return random.choice(music_recommendations.get(mood, music_recommendations["neutral"]))
+
+def main():
+    print("🎵 AI Mood Music Recommender — Hacktoberfest 2025")
+    print("Type 'exit' to quit.\n")
+
+    while True:
+        user_input = input("How are you feeling today? → ")
+        if user_input.lower() in ["exit", "quit", "bye"]:
+            print("👋 Thanks for using AI Mood Music Recommender!")
+            break
+
+        mood = detect_mood(user_input)
+        playlist = recommend_music(mood)
+
+        print(f"\nDetected Mood: {mood.capitalize()} 😄")
+        print(f"Recommended Playlist: {playlist}\n")
+
+if __name__ == "__main__":
+    main()
